@@ -1,0 +1,400 @@
+{
+  "level": 2,
+  "level_id": "L2_NEON_LEDGER",
+  "title": "Neon Ledger",
+  "theme": "Integrity",
+  "setting": "Meridian, a rain-soaked vertical megacity, one night",
+  "start": "Noodle stall, the Stacks",
+  "destination": "The Meridian Courier press, No. 4 Old Canal Street (neon quill sign)",
+  "time": { "start": "23:40", "soft_deadline": "05:00" },
+  "satchel": { "slots": 8 },
+
+  "cargo": {
+    "id": "L2_CORE_LEDGER",
+    "name": "The Ledger",
+    "condition": {
+      "pages": 12,
+      "front_page_threshold": 10,
+      "page_six_threshold": 5,
+      "heat_min": 0,
+      "heat_max": 5
+    },
+    "decay": [
+      { "cause": "heavy_rain_unprotected", "effect": "-1 page every ~4 real minutes" },
+      { "cause": "submersion", "effect": "-3 pages unless waterproofed" },
+      { "cause": "hard_fall_or_grab", "effect": "-1 page" },
+      { "cause": "caught_by_greycoats", "effect": "-2 pages unless hidden; 30 min Detour" }
+    ],
+    "restore": [
+      { "source": "protect_verb", "effect": "no rain damage; cannot sprint or climb" },
+      { "source": "waterproof_bag", "effect": "rain damage -75%, immune to submersion" },
+      { "source": "boardroom_recording", "effect": "+2 evidence" },
+      { "source": "adeyemi_statement", "effect": "+1 evidence" }
+    ],
+    "heat": {
+      "raise": ["face_scanner (+2)", "seen_by_greycoat_or_drone (+1)", "carrying_burner_phone (+1 every 5 min)", "running_in_public (+0.5)"],
+      "lower": ["crowd (-1 per 30s)", "underground (to 0)", "change_clothes (-1)", "ditch_phone (-2 permanent)"]
+    }
+  },
+
+  "paths": {
+    "P1_LOOP_LINE": "The Loop Line",
+    "P2_UNDERCITY": "The Undercity",
+    "P3_ROOFTOPS": "The Stacks Rooftops",
+    "P4_CANAL": "The Canal",
+    "P5_NIGHT_MARKET": "The Night Market",
+    "D1_SAFEHOUSE": "The \"Safehouse\" (dead end / trap)",
+    "D2_CASTELLAN_TOWER": "Castellan Tower (dead end)",
+    "S1_PNEUMATIC_POST": "The Pneumatic Post (secret)"
+  },
+
+  "core_items": [
+    {
+      "id": "L2_CORE_LEDGER",
+      "name": "The Ledger",
+      "type": "cargo",
+      "tags": [],
+      "slots": 0,
+      "charges": null,
+      "description": "A cloth-bound accounts book in a torn plastic sleeve. Twelve pages in Victor Lam's tiny handwriting: names, dates, amounts.",
+      "uses": ["The delivery", "Flip through it in the satchel to check the damage"],
+      "opens": [],
+      "barter_value": 0
+    },
+    {
+      "id": "L2_CORE_BURNER_PHONE",
+      "name": "Burner Phone",
+      "type": "tool",
+      "tags": ["SIGNAL"],
+      "slots": 1,
+      "charges": null,
+      "description": "Cheap flip phone. Texts arrive from \"Friend\". Friend is Castellan.",
+      "uses": ["Receives steering texts (they lead into danger)", "Raises Heat while carried", "Can be ditched, or planted on a passing truck to send the Greycoats the wrong way"],
+      "opens": ["D1_SAFEHOUSE"],
+      "barter_value": 5
+    },
+    {
+      "id": "L2_CORE_MATCHBOOK",
+      "name": "Lam's Burnt Matchbook",
+      "type": "clue",
+      "tags": ["NAVIGATION"],
+      "slots": 1,
+      "charges": 3,
+      "description": "From the press's old bar. Half-burned address: \"...anal St., No. 4\". Three matches left.",
+      "uses": ["Ambiguous clue: Old Canal Street (true) or Grand Canal Plaza (trap)", "3 matches for light"],
+      "opens": ["D2_CASTELLAN_TOWER"],
+      "barter_value": 0
+    },
+    {
+      "id": "L2_CORE_RELAY_ENVELOPE",
+      "name": "Relay Envelope",
+      "type": "relay",
+      "tags": [],
+      "slots": 1,
+      "charges": null,
+      "description": "Red wax, \"To M.\" One line already added in a stranger's hand.",
+      "uses": ["Carried to the end of the level", "Add one line at the Relay Handoff"],
+      "opens": [],
+      "barter_value": 0
+    }
+  ],
+
+  "kits": [
+    {
+      "kit_id": "L2_K1_MESSENGER",
+      "name": "The Bike Messenger",
+      "protagonist": {
+        "name": "Juno Park",
+        "age": 22,
+        "background": "The fastest courier in Meridian. Knows the rooftops like a second street grid.",
+        "personal_stake": "Three months behind on rent. Silk's offer would fix everything.",
+        "look": "Cycling cap, reflective vest over a hoodie, scarred knees",
+        "voice_tone": "Cocky, quick, secretly kind"
+      },
+      "known_route": "P3_ROOFTOPS",
+      "cash": 60,
+      "npc_reactions": { "JADE_KITES": "neutral", "MR_FONG": "neutral", "NOOR_HADDAD": "neutral", "SILK": "respects" },
+      "items": [
+        {
+          "id": "L2_K1_FIXIE",
+          "name": "Fixed-Gear Bike",
+          "type": "ride",
+          "tags": ["SPEED"],
+          "slots": 0,
+          "charges": null,
+          "description": "Matte black, no brakes, held together with stickers.",
+          "uses": ["Fastest ground travel", "Can be carried up stairs to rooftops", "Outrun a foot patrol"],
+          "opens": ["P3_ROOFTOPS"],
+          "barter_value": 80
+        },
+        {
+          "id": "L2_K1_WATERPROOF_BAG",
+          "name": "Waterproof Messenger Bag",
+          "type": "tool",
+          "tags": ["PROTECT", "PROTECT"],
+          "slots": 1,
+          "charges": null,
+          "description": "Roll-top, welded seams. The best thing Juno owns.",
+          "uses": ["Ledger rain damage -75%", "Ledger survives submersion"],
+          "opens": ["P2_UNDERCITY"],
+          "barter_value": 30
+        },
+        {
+          "id": "L2_K1_TRANSIT_CARD",
+          "name": "Transit Card",
+          "type": "key",
+          "tags": ["SPEED"],
+          "slots": 1,
+          "charges": 6,
+          "description": "Six rides left.",
+          "uses": ["Ride the Loop Line without jumping the gates (no extra Heat)"],
+          "opens": ["P1_LOOP_LINE"],
+          "barter_value": 10
+        },
+        {
+          "id": "L2_K1_ULOCK",
+          "name": "U-Lock",
+          "type": "tool",
+          "tags": ["CLIMB"],
+          "slots": 1,
+          "charges": null,
+          "description": "Heavy steel.",
+          "uses": ["Break small padlocks on roof doors", "Wedge a door shut behind you"],
+          "opens": [],
+          "barter_value": 10
+        },
+        {
+          "id": "L2_K1_ENERGY_GEL",
+          "name": "Energy Gels",
+          "type": "consumable",
+          "tags": ["SPEED", "CLIMB"],
+          "slots": 1,
+          "charges": 3,
+          "description": "Mango flavor. Disgusting.",
+          "uses": ["Restore stamina mid-chase or mid-climb"],
+          "opens": [],
+          "barter_value": 3
+        },
+        {
+          "id": "L2_K1_GRIP_GLOVES",
+          "name": "Grip Gloves",
+          "type": "tool",
+          "tags": ["CLIMB", "PROTECT"],
+          "slots": 1,
+          "charges": null,
+          "description": "Fingerless, rubber-palmed, worn through at the thumbs.",
+          "uses": ["Climb wet drainpipes and billboard frames", "Catch the ledger if it slips during a jump"],
+          "opens": ["P3_ROOFTOPS"],
+          "barter_value": 8
+        }
+      ]
+    },
+    {
+      "kit_id": "L2_K2_DETECTIVE",
+      "name": "The Suspended Detective",
+      "protagonist": {
+        "name": "Marcus Obi",
+        "age": 48,
+        "background": "Suspended from the Meridian police for asking the wrong questions about the Orchid Tower.",
+        "personal_stake": "Proving he was right, and maybe getting his badge back.",
+        "look": "Rumpled trench coat, tired eyes, polished shoes",
+        "voice_tone": "Dry, weary, quietly funny"
+      },
+      "known_route": "P4_CANAL",
+      "cash": 140,
+      "npc_reactions": { "MR_FONG": "respects", "NOOR_HADDAD": "respects", "JADE_KITES": "hostile", "GIDEON": "dismissive" },
+      "items": [
+        {
+          "id": "L2_K2_BADGE",
+          "name": "Old Police Badge",
+          "type": "key",
+          "tags": ["AUTHORITY", "AUTHORITY"],
+          "slots": 1,
+          "charges": 3,
+          "description": "Technically not his anymore. Most people don't check.",
+          "uses": ["Bluff past checkpoints and scanners (3 uses before word gets around)", "Make info brokers talk honestly"],
+          "opens": ["P4_CANAL", "P1_LOOP_LINE"],
+          "barter_value": 0
+        },
+        {
+          "id": "L2_K2_SCANNER",
+          "name": "Police Scanner",
+          "type": "tool",
+          "tags": ["TECH", "SIGNAL"],
+          "slots": 1,
+          "charges": null,
+          "description": "Crackly handheld. Picks up patrol chatter and, if you're close, Greycoat radios.",
+          "uses": ["Hear where patrols are going", "Record the CEO in the Castellan boardroom (+2 evidence)"],
+          "opens": [],
+          "barter_value": 25
+        },
+        {
+          "id": "L2_K2_SEDAN",
+          "name": "Rusty Sedan",
+          "type": "ride",
+          "tags": ["SPEED"],
+          "slots": 0,
+          "charges": null,
+          "description": "Half a tank. Driver's door only opens from inside.",
+          "uses": ["Drive surface streets (cameras see the car: +Heat)", "Shelter from rain to dry pages"],
+          "opens": [],
+          "barter_value": 0
+        },
+        {
+          "id": "L2_K2_TRENCH_COAT",
+          "name": "Trench Coat",
+          "type": "tool",
+          "tags": ["PROTECT", "STEALTH"],
+          "slots": 1,
+          "charges": null,
+          "description": "Deep inside pocket, perfect for a ledger.",
+          "uses": ["Ledger rain damage -50%", "Change appearance once by ditching it (-1 Heat)"],
+          "opens": [],
+          "barter_value": 15
+        },
+        {
+          "id": "L2_K2_FAVORS",
+          "name": "Notebook of Favors",
+          "type": "key",
+          "tags": ["SOCIAL", "SOCIAL"],
+          "slots": 1,
+          "charges": 3,
+          "description": "Names of people who owe him: a cab driver, a bartender, a sewer engineer.",
+          "uses": ["Call in 3 favors: a ride, a hiding place, a way into the Undercity"],
+          "opens": ["P2_UNDERCITY"],
+          "barter_value": 0
+        }
+      ]
+    },
+    {
+      "kit_id": "L2_K3_STACKS_KID",
+      "name": "The Stacks Kid",
+      "protagonist": {
+        "name": "Lin Mei",
+        "age": 17,
+        "background": "Grew up in the Stacks. Her brother Kai died in the Orchid Tower collapse.",
+        "personal_stake": "Justice for Kai.",
+        "look": "Oversized hoodie, paint-stained sneakers, a jade bracelet",
+        "voice_tone": "Guarded, fierce, a little reckless"
+      },
+      "known_route": "P2_UNDERCITY",
+      "cash": 20,
+      "npc_reactions": { "JADE_KITES": "respects", "GIDEON": "respects", "MRS_ADEYEMI": "respects", "MR_FONG": "dismissive" },
+      "items": [
+        {
+          "id": "L2_K3_HOODIE",
+          "name": "Reversible Hoodie",
+          "type": "tool",
+          "tags": ["STEALTH", "PROTECT"],
+          "slots": 1,
+          "charges": 2,
+          "description": "Black one side, gold the other.",
+          "uses": ["Flip it to change appearance (-1 Heat, twice)", "Hood up beats face scanners"],
+          "opens": [],
+          "barter_value": 5
+        },
+        {
+          "id": "L2_K3_SPRAY_PAINT",
+          "name": "Spray Paint",
+          "type": "tool",
+          "tags": ["NAVIGATION", "STEALTH"],
+          "slots": 1,
+          "charges": 12,
+          "description": "Fluorescent green.",
+          "uses": ["Mark walls to remember routes (marks appear in the journal)", "Blind a camera"],
+          "opens": [],
+          "barter_value": 5
+        },
+        {
+          "id": "L2_K3_LOCKPICKS",
+          "name": "Lockpicks",
+          "type": "tool",
+          "tags": ["STEALTH", "TECH"],
+          "slots": 1,
+          "charges": null,
+          "description": "Bent hairpins and a tension wrench in a pencil case.",
+          "uses": ["Open gates, maintenance doors, the safehouse back exit"],
+          "opens": ["P2_UNDERCITY"],
+          "barter_value": 10
+        },
+        {
+          "id": "L2_K3_JAMMER",
+          "name": "Homemade Jammer",
+          "type": "consumable",
+          "tags": ["TECH"],
+          "slots": 1,
+          "charges": 1,
+          "description": "A tangle of wires in a lunchbox, made by Kai.",
+          "uses": ["Kill all cameras and drones nearby for 60 seconds", "Record the CEO in the boardroom (+2 evidence)"],
+          "opens": [],
+          "barter_value": 30
+        },
+        {
+          "id": "L2_K3_BRACELET",
+          "name": "Jade Kites Bracelet",
+          "type": "key",
+          "tags": ["SOCIAL"],
+          "slots": 1,
+          "charges": null,
+          "description": "Kai was a Kite. They still look out for his sister.",
+          "uses": ["Safe passage on the Stacks Rooftops", "The Kites will distract a Greycoat patrol once"],
+          "opens": ["P3_ROOFTOPS"],
+          "barter_value": 0
+        },
+        {
+          "id": "L2_K3_PHOTO",
+          "name": "Photo of Kai",
+          "type": "memento",
+          "tags": ["FAMILY"],
+          "slots": 1,
+          "charges": null,
+          "description": "Kai grinning on the Orchid Tower roof, a week before.",
+          "uses": ["Persuade Noor, Mrs. Adeyemi and Gideon", "Refuse Silk's offer with a unique line"],
+          "opens": [],
+          "barter_value": 0
+        }
+      ]
+    }
+  ],
+
+  "world_pickups": [
+    { "id": "L2_PU_UMBRELLA", "name": "Clear Umbrella", "type": "tool", "tags": ["PROTECT"], "slots": 1, "charges": null, "description": "Left at a noodle stall.", "uses": ["Ledger rain damage -50% while walking"], "opens": [], "barter_value": 3 },
+    { "id": "L2_PU_ZIPBAG", "name": "Zip-Lock Bag", "type": "tool", "tags": ["PROTECT"], "slots": 1, "charges": null, "description": "From a Night Market dumpling stall.", "uses": ["Ledger survives one submersion"], "opens": [], "barter_value": 1 },
+    { "id": "L2_PU_SPRAY_PAINT", "name": "Spray Paint", "type": "tool", "tags": ["NAVIGATION", "STEALTH"], "slots": 1, "charges": 6, "description": "Bought from a Night Market stall.", "uses": ["Mark routes"], "opens": [], "barter_value": 5 },
+    { "id": "L2_PU_MEDICINE", "name": "Fever Medicine", "type": "consumable", "tags": ["MEDICAL"], "slots": 1, "charges": 1, "description": "From a Night Market pharmacy.", "uses": ["Help the Tunnellers' sick child; Gideon then guides you"], "opens": ["S1_PNEUMATIC_POST"], "barter_value": 15 },
+    { "id": "L2_PU_RECORDING", "name": "Boardroom Recording", "type": "key", "tags": [], "slots": 1, "charges": null, "description": "The CEO's voice: \"Find the courier before five.\"", "uses": ["+2 evidence"], "opens": [], "barter_value": 0 },
+    { "id": "L2_PU_ADEYEMI_STATEMENT", "name": "Mrs. Adeyemi's Statement", "type": "key", "tags": [], "slots": 1, "charges": null, "description": "Handwritten and signed at the memorial.", "uses": ["+1 evidence"], "opens": [], "barter_value": 0 }
+  ],
+
+  "relay_token_options": [
+    {
+      "item": { "id": "L2_TOKEN_PRESS_PASS", "name": "Noor's Press Pass", "type": "key", "tags": ["AUTHORITY"], "slots": 1, "charges": null, "description": "\"THE MERIDIAN COURIER — PRESS.\" Noor wrote \"for the courier\" on the back." },
+      "condition": "ending in [FRONT_PAGE, PAGE_SIX]",
+      "level5_use": "Opens the Kittering Harbour Office archive: the coroner's report on Tom's drowning (key truth for the finale)."
+    },
+    {
+      "item": { "id": "L2_TOKEN_SPRAY_PAINT", "name": "Spray Paint Can", "type": "tool", "tags": ["NAVIGATION"], "slots": 1, "charges": 10, "description": "Half-empty, fluorescent green." },
+      "condition": "kit == L2_K3_STACKS_KID OR has L2_PU_SPRAY_PAINT",
+      "level5_use": "Mark your trail in the fog; arrows appear in the journal. Essential on the moor."
+    },
+    {
+      "item": { "id": "L2_TOKEN_MATCHBOOK", "name": "Lam's Burnt Matchbook", "type": "consumable", "tags": ["LIGHT"], "slots": 1, "charges": 3, "description": "Three matches left." },
+      "condition": "always",
+      "level5_use": "Light the shepherd's hearth (rest + Resolve) or a signal fire on the headland that Maren can see."
+    }
+  ],
+
+  "relay_letter_lines": [
+    { "text": "Cities forget fast. Paper remembers.", "condition": "always" },
+    { "text": "The truth got lighter every time I didn't put it down.", "condition": "ending == FRONT_PAGE" },
+    { "text": "I sold the truth for a price. Don't make my mistake.", "condition": "ending == SOLD" },
+    { "text": "When they burned the proof, I became it.", "condition": "ending == THE_WITNESS" }
+  ],
+
+  "endings": {
+    "FRONT_PAGE": ">= 10 evidence by 05:00",
+    "PAGE_SIX": "5-9 evidence, or arrival after 05:00",
+    "SOLD": "Accepted Silk's offer",
+    "THE_WITNESS": "<= 4 evidence"
+  }
+}

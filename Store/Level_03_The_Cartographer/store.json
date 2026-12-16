@@ -1,0 +1,400 @@
+{
+  "level": 3,
+  "level_id": "L3_THE_CARTOGRAPHER",
+  "title": "The Cartographer",
+  "theme": "Memory",
+  "setting": "The Ochre Reach: high-desert canyonlands and Lake Calder reservoir",
+  "start": "Sunrise Haven Care Home bus stop",
+  "destination": "\"Wellspring\" (drowned under Lake Calder; destination changes after the Boat Ramp reveal)",
+  "time": { "start": "Day1 06:00", "soft_deadline": "Day2 sunset" },
+  "satchel": { "slots": 8 },
+
+  "cargo": {
+    "id": "L3_CORE_EZRA",
+    "name": "Ezra Quill",
+    "condition": {
+      "clarity": { "min": 0, "max": 100, "start": 55, "high": 70, "low": 30 },
+      "trust": { "min": 0, "max": 100, "start": 40 },
+      "body": { "min": 0, "max": 100, "start": 80 }
+    },
+    "decay": [
+      { "cause": "heat_noon", "effect": "body -2/min (x2 on Day 2 12:00-15:00); clarity -1/min" },
+      { "cause": "thirst", "effect": "clarity -2/min until he drinks" },
+      { "cause": "steep_climb_or_rough_ride", "effect": "body -5 per segment" },
+      { "cause": "caught_lie", "effect": "trust -15" },
+      { "cause": "rushing_or_mentioning_the_home", "effect": "trust -5, clarity -5" }
+    ],
+    "restore": [
+      { "source": "familiar_landmark", "effect": "clarity +15" },
+      { "source": "harmonica_or_photos", "effect": "clarity +10" },
+      { "source": "rest_in_shade", "effect": "body +20, clarity +5" },
+      { "source": "medication", "effect": "clarity +20 for 30 min" },
+      { "source": "listening_or_following_his_advice", "effect": "trust +5 to +10" },
+      { "source": "protect_verb", "effect": "steady his arm: slower, clarity/body drain halved" }
+    ],
+    "directions_by_clarity": {
+      "high": "accurate; reveals hidden routes (Shaft Three, Quill's Rest)",
+      "middle": "half right; mixes past and present",
+      "low": "insists on vanished places; leads to dead ends"
+    }
+  },
+
+  "paths": {
+    "P1_ROUTE_9": "Old Route 9",
+    "P2_DRY_RIVER": "The Dry River",
+    "P3_COBALT_MINE": "Cobalt Ghost Town & Mine",
+    "P4_MESA_TRAIL": "The Mesa Trail",
+    "P5_EZRAS_WAY": "\"Ezra's Way\" (low Clarity)",
+    "D1_HOLLOW_QUARRY": "Hollow Quarry (dead end)",
+    "D2_BOAT_RAMP": "The Boat Ramp (the reveal)",
+    "S1_QUILLS_REST": "Quill's Rest (secret)"
+  },
+
+  "core_items": [
+    {
+      "id": "L3_CORE_EZRA",
+      "name": "Ezra Quill",
+      "type": "cargo",
+      "tags": ["NAVIGATION", "LORE"],
+      "slots": 0,
+      "charges": null,
+      "description": "81. Tweed jacket over pajamas, map tube under his arm. Remembers 1971 better than this morning.",
+      "uses": ["The delivery", "Gives directions (quality depends on Clarity)", "Reveals secret routes when Clarity is high"],
+      "opens": ["P3_COBALT_MINE", "S1_QUILLS_REST", "P5_EZRAS_WAY"],
+      "barter_value": 0
+    },
+    {
+      "id": "L3_CORE_SURVEY_MAP",
+      "name": "Ezra's 1978 Survey Map",
+      "type": "clue",
+      "tags": ["NAVIGATION"],
+      "slots": 1,
+      "charges": null,
+      "description": "Hand-inked, gorgeous, precise. No dam. No lake. A town called Wellspring under Table Mesa.",
+      "uses": ["Accurate for terrain and old mines", "Wrong about roads, the dam and Wellspring", "A hidden mark appears under lantern light at Night Camp (Quill's Rest)"],
+      "opens": ["P1_ROUTE_9", "S1_QUILLS_REST"],
+      "barter_value": 0
+    },
+    {
+      "id": "L3_CORE_POSTCARD",
+      "name": "Postcard of Wellspring",
+      "type": "clue",
+      "tags": ["LORE"],
+      "slots": 1,
+      "charges": null,
+      "description": "Black-and-white photo: a white church with a tall spire, Table Mesa behind it. \"Greetings from Wellspring!\"",
+      "uses": ["Match the spire to what you see in the lake", "Clarity +10 when shown to Ezra"],
+      "opens": ["D2_BOAT_RAMP"],
+      "barter_value": 0
+    },
+    {
+      "id": "L3_CORE_RELAY_ENVELOPE",
+      "name": "Relay Envelope",
+      "type": "relay",
+      "tags": [],
+      "slots": 1,
+      "charges": null,
+      "description": "Red wax, \"To M.\" Two lines added now. Ezra recognizes the handwriting if his Clarity is high.",
+      "uses": ["Carried to the end of the level", "Triggers the Iris conversation at Night Camp", "Add one line at the Relay Handoff"],
+      "opens": [],
+      "barter_value": 0
+    }
+  ],
+
+  "kits": [
+    {
+      "kit_id": "L3_K1_NIGHT_NURSE",
+      "name": "The Night Nurse",
+      "protagonist": {
+        "name": "Dela Moreno",
+        "age": 31,
+        "background": "Night nurse at Sunrise Haven. Was on shift when Ezra climbed out the window.",
+        "personal_stake": "Her job, and the guilt of the open window.",
+        "look": "Teal scrubs, cardigan, sneakers, a borrowed cowboy hat",
+        "voice_tone": "Warm, practical, firm when she needs to be"
+      },
+      "known_route": "P1_ROUTE_9",
+      "cash": 90,
+      "npc_reactions": { "SHERIFF_DUNN": "respects", "RUTH": "neutral", "PRUITT_BROTHERS": "neutral", "EZRA": "neutral" },
+      "items": [
+        {
+          "id": "L3_K1_MED_POUCH",
+          "name": "Medication Pouch",
+          "type": "consumable",
+          "tags": ["MEDICAL", "MEDICAL"],
+          "slots": 1,
+          "charges": 4,
+          "description": "Ezra's prescribed doses, in a pill organizer labeled by day.",
+          "uses": ["Clarity +20 for 30 minutes (4 doses)"],
+          "opens": [],
+          "barter_value": 0
+        },
+        {
+          "id": "L3_K1_CARE_FILE",
+          "name": "Ezra's Care File",
+          "type": "key",
+          "tags": ["SOCIAL", "LORE"],
+          "slots": 1,
+          "charges": null,
+          "description": "Family contacts, likes and dislikes, a note: \"Calms down when you ask about the 1971 mine survey.\"",
+          "uses": ["Unlocks memory prompts in conversation", "Lists his sister Ruth's name and town (opens the Ruth ending without the Quarry Echo)"],
+          "opens": [],
+          "barter_value": 0
+        },
+        {
+          "id": "L3_K1_CREDENTIALS",
+          "name": "Care Home Credentials",
+          "type": "key",
+          "tags": ["AUTHORITY"],
+          "slots": 1,
+          "charges": 1,
+          "description": "Staff badge and a signed discharge form she shouldn't have.",
+          "uses": ["Talk Sheriff Dunn into giving you until sunset (once)"],
+          "opens": ["P1_ROUTE_9"],
+          "barter_value": 0
+        },
+        {
+          "id": "L3_K1_PICKUP",
+          "name": "Old Pickup Truck",
+          "type": "ride",
+          "tags": ["SPEED"],
+          "slots": 0,
+          "charges": null,
+          "description": "Half a tank. Overheats if you push it past noon.",
+          "uses": ["Fast on Route 9 and dirt roads", "Shade and rest stop for Ezra", "Ezra can drive it one last time at Sulfur Flats"],
+          "opens": ["P1_ROUTE_9"],
+          "barter_value": 0
+        },
+        {
+          "id": "L3_K1_WATER_JUGS",
+          "name": "Water Jugs",
+          "type": "consumable",
+          "tags": ["SURVIVAL"],
+          "slots": 2,
+          "charges": 6,
+          "description": "Three gallon jugs.",
+          "uses": ["Ezra drinks: thirst cleared", "Cool the truck's radiator"],
+          "opens": [],
+          "barter_value": 5
+        },
+        {
+          "id": "L3_K1_SUN_HATS",
+          "name": "Two Sun Hats",
+          "type": "tool",
+          "tags": ["SURVIVAL", "PROTECT"],
+          "slots": 1,
+          "charges": null,
+          "description": "One fits Ezra. He complains it's undignified.",
+          "uses": ["Heat drain on Ezra -30%"],
+          "opens": [],
+          "barter_value": 3
+        }
+      ]
+    },
+    {
+      "kit_id": "L3_K2_GRANDSON",
+      "name": "The Grandson",
+      "protagonist": {
+        "name": "Theo Quill",
+        "age": 17,
+        "background": "Ezra's grandson. His father, Ezra's son, died when Theo was six. He's met Ezra maybe four times.",
+        "personal_stake": "Ezra keeps calling him by his father's name, Daniel.",
+        "look": "Band T-shirt, dusty jeans, motocross boots",
+        "voice_tone": "Awkward, impatient, softening"
+      },
+      "known_route": "P2_DRY_RIVER",
+      "cash": 35,
+      "npc_reactions": { "EZRA": "respects", "RUTH": "respects", "SHERIFF_DUNN": "dismissive", "PRUITT_BROTHERS": "neutral" },
+      "items": [
+        {
+          "id": "L3_K2_DIRT_BIKE",
+          "name": "Dirt Bike",
+          "type": "ride",
+          "tags": ["SPEED"],
+          "slots": 0,
+          "charges": null,
+          "description": "Borrowed from a friend without asking.",
+          "uses": ["Fast on sand and trails", "Ezra rides behind you (Body drain on rough ground)", "Outrun the flash flood if you're quick"],
+          "opens": ["P2_DRY_RIVER"],
+          "barter_value": 0
+        },
+        {
+          "id": "L3_K2_PHONE_PHOTOS",
+          "name": "Phone with Family Photos",
+          "type": "memento",
+          "tags": ["FAMILY", "SIGNAL"],
+          "slots": 1,
+          "charges": null,
+          "description": "Photos of Theo's dad as a boy, scanned by his mom. No signal out here.",
+          "uses": ["Clarity +10 (several photos, once each)", "Trust + when he recognizes Daniel"],
+          "opens": [],
+          "barter_value": 0
+        },
+        {
+          "id": "L3_K2_HARMONICA",
+          "name": "Ezra's Old Harmonica",
+          "type": "memento",
+          "tags": ["FAMILY", "SIGNAL"],
+          "slots": 1,
+          "charges": null,
+          "description": "Found in a box of Dad's things. Ezra gave it to Daniel decades ago.",
+          "uses": ["Clarity +10 when played", "Ezra plays it back, and you can follow the sound when he wanders at night", "Calms him in the dark mine"],
+          "opens": [],
+          "barter_value": 0
+        },
+        {
+          "id": "L3_K2_SLEEPING_BAGS",
+          "name": "Sleeping Bags",
+          "type": "tool",
+          "tags": ["SURVIVAL"],
+          "slots": 2,
+          "charges": null,
+          "description": "Two, one with a broken zip.",
+          "uses": ["Better rest at Night Camp (Body full restore)", "Pad Ezra on the bike"],
+          "opens": [],
+          "barter_value": 5
+        },
+        {
+          "id": "L3_K2_SNACKS",
+          "name": "Gas Station Snacks",
+          "type": "consumable",
+          "tags": ["BARTER", "FAMILY"],
+          "slots": 1,
+          "charges": 5,
+          "description": "Jerky, sour candy, a squashed sandwich.",
+          "uses": ["Body +10", "Ezra loves the sour candy: Trust +", "Trade with the Pruitts"],
+          "opens": [],
+          "barter_value": 2
+        }
+      ]
+    },
+    {
+      "kit_id": "L3_K3_RIVER_GUIDE",
+      "name": "The River Guide",
+      "protagonist": {
+        "name": "Rafa Ortega",
+        "age": 46,
+        "background": "Former canyon river guide, now a ranch hand. Learned the Reach from Ezra's published maps as a boy.",
+        "personal_stake": "Meeting his childhood hero, and finding him like this.",
+        "look": "Sun-faded shirt, wide hat, rope over one shoulder, leading a mule",
+        "voice_tone": "Calm, unhurried, few words"
+      },
+      "known_route": "P4_MESA_TRAIL",
+      "cash": 50,
+      "npc_reactions": { "EZRA": "respects", "PRUITT_BROTHERS": "respects", "SHERIFF_DUNN": "neutral", "RUTH": "neutral" },
+      "items": [
+        {
+          "id": "L3_K3_BISCUIT",
+          "name": "Biscuit the Mule",
+          "type": "ride",
+          "tags": ["ANIMAL", "ANIMAL"],
+          "slots": 0,
+          "charges": null,
+          "description": "Stubborn, wise, fond of apples.",
+          "uses": ["Ezra rides: no Body drain on climbs", "Refuses dangerous ledges (a built-in hint)", "Tracks Ezra by scent when he wanders"],
+          "opens": ["P4_MESA_TRAIL"],
+          "barter_value": 0
+        },
+        {
+          "id": "L3_K3_ROPE",
+          "name": "Climbing Rope & Harness",
+          "type": "tool",
+          "tags": ["CLIMB", "CLIMB"],
+          "slots": 2,
+          "charges": null,
+          "description": "Thirty meters, plus a spare harness that fits Ezra.",
+          "uses": ["Rope sections on the Mesa Trail", "Lower Ezra into Red Narrows", "Cross collapsed mine floors"],
+          "opens": ["P4_MESA_TRAIL", "S1_QUILLS_REST"],
+          "barter_value": 20
+        },
+        {
+          "id": "L3_K3_COMPASS",
+          "name": "Field Compass",
+          "type": "tool",
+          "tags": ["NAVIGATION"],
+          "slots": 1,
+          "charges": null,
+          "description": "Scratched army-surplus compass.",
+          "uses": ["North indicator in the journal", "Cross-check Ezra's directions"],
+          "opens": [],
+          "barter_value": 10
+        },
+        {
+          "id": "L3_K3_BINOCULARS",
+          "name": "Binoculars",
+          "type": "tool",
+          "tags": ["NAVIGATION", "SURVIVAL"],
+          "slots": 1,
+          "charges": null,
+          "description": "Heavy, good glass.",
+          "uses": ["Scout distant landmarks; sketched into the journal", "Spot thunderheads early", "Find Ezra's flashlight at night"],
+          "opens": [],
+          "barter_value": 15
+        },
+        {
+          "id": "L3_K3_CANTEENS",
+          "name": "Big Canteens",
+          "type": "consumable",
+          "tags": ["SURVIVAL"],
+          "slots": 1,
+          "charges": 8,
+          "description": "Two steel canteens in felt covers.",
+          "uses": ["Ezra drinks: thirst cleared", "Water Biscuit"],
+          "opens": [],
+          "barter_value": 5
+        },
+        {
+          "id": "L3_K3_FLARE_GUN",
+          "name": "Flare Gun",
+          "type": "consumable",
+          "tags": ["SIGNAL", "LIGHT"],
+          "slots": 1,
+          "charges": 1,
+          "description": "One flare.",
+          "uses": ["Scare off the coyote", "Light up the slot canyon", "Signal Ruth's town from the dam"],
+          "opens": [],
+          "barter_value": 10
+        }
+      ]
+    }
+  ],
+
+  "world_pickups": [
+    { "id": "L3_PU_APPLE", "name": "Bag of Apples", "type": "consumable", "tags": ["ANIMAL", "BARTER"], "slots": 1, "charges": 4, "description": "From an abandoned orchard at Sulfur Flats.", "uses": ["Body +5", "Bribe Biscuit (or any stubborn animal)"], "opens": [], "barter_value": 2 },
+    { "id": "L3_PU_LANTERN", "name": "Kerosene Lantern", "type": "tool", "tags": ["LIGHT"], "slots": 1, "charges": null, "description": "From the Cobalt saloon.", "uses": ["Light in the mine", "Reveals the hidden mark on Ezra's map at Night Camp"], "opens": ["S1_QUILLS_REST"], "barter_value": 10 },
+    { "id": "L3_PU_HARMONICA", "name": "Ezra's Harmonica", "type": "memento", "tags": ["FAMILY", "SIGNAL"], "slots": 1, "charges": null, "description": "If you're not Theo, Ezra pulls it from his jacket at camp and lets you keep it if Trust is high.", "uses": ["Clarity +10", "Follow the sound when he wanders"], "opens": [], "barter_value": 0 },
+    { "id": "L3_PU_COPPER_WIRE", "name": "Copper Wire Spool", "type": "barter", "tags": ["BARTER"], "slots": 1, "charges": null, "description": "Stripped from Cobalt.", "uses": ["The Pruitt brothers trade a truck part or a ride for it"], "opens": [], "barter_value": 20 }
+  ],
+
+  "relay_token_options": [
+    {
+      "item": { "id": "L3_TOKEN_BRASS_COMPASS", "name": "Ezra's Brass Compass", "type": "tool", "tags": ["NAVIGATION", "NAVIGATION"], "slots": 1, "charges": null, "description": "Engraved inside the lid: \"For the long way. — I.\"" },
+      "condition": "always",
+      "level5_use": "True north in fog. Removes fog disorientation on the moor."
+    },
+    {
+      "item": { "id": "L3_TOKEN_LAST_MAP", "name": "The Last Map", "type": "clue", "tags": ["NAVIGATION", "LORE"], "slots": 1, "charges": null, "description": "Your route with Ezra on one side. On the back, a survey of the Greywater Coast he made in 1962." },
+      "condition": "ending == THE_LAST_MAP",
+      "level5_use": "Reveals the safe bog path on the moor AND the Smugglers' Stair to the lighthouse."
+    },
+    {
+      "item": { "id": "L3_TOKEN_HARMONICA", "name": "Ezra's Harmonica", "type": "memento", "tags": ["FAMILY", "SIGNAL"], "slots": 1, "charges": null, "description": "Worn smooth. Plays an old Relay tune." },
+      "condition": "kit == L3_K2_GRANDSON OR has L3_PU_HARMONICA",
+      "level5_use": "Play \"The Relay Song\": Maren recognizes it, Callum the ferryman softens, Resolve +."
+    }
+  ],
+
+  "relay_letter_lines": [
+    { "text": "He forgot the roads, but never the reason.", "condition": "always" },
+    { "text": "Home isn't where the map says. It's who walks you there.", "condition": "ending in [HOMECOMING, RUTH]" },
+    { "text": "Some places only exist now in the people who loved them.", "condition": "ending == HOMECOMING" },
+    { "text": "I couldn't take him home. I hope I was home enough.", "condition": "ending == TAKEN_BACK" }
+  ],
+
+  "endings": {
+    "HOMECOMING": "Reach the Spire Overlook at Day 2 sunset with Clarity >= 30",
+    "RUTH": "Know Ruth's name (Quarry Echo or Care File) and reach New Wellspring",
+    "THE_LAST_MAP": "Reach Quill's Rest",
+    "TAKEN_BACK": "Caught by Sheriff Dunn, or handed Ezra over"
+  }
+}

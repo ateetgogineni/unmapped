@@ -1,0 +1,358 @@
+{
+  "level": 1,
+  "level_id": "L1_MONSOON_RUN",
+  "title": "Monsoon Run",
+  "theme": "Duty",
+  "setting": "The Vellora Delta during a monsoon flood",
+  "start": "Ambara District Hospital",
+  "destination": "Nadikarai village (red-and-white radio mast)",
+  "time": { "start": "15:00", "soft_deadline": "23:00" },
+  "satchel": { "slots": 8 },
+
+  "cargo": {
+    "id": "L1_CORE_COOLER",
+    "name": "Hospital Cooler Box",
+    "condition": {
+      "vials": 6,
+      "vials_needed_full_course": 4,
+      "start_temp_c": 4,
+      "safe_max_c": 8,
+      "warm_max_c": 12,
+      "warm_vial_dose_value": 0.5
+    },
+    "decay": [
+      { "cause": "time", "effect": "+1 C every 25 real minutes" },
+      { "cause": "direct_sun_or_fire", "effect": "melt rate x2" },
+      { "cause": "hard_fall_crash_rough_water", "effect": "chance to crack 1 vial (reduced by PROTECT)" }
+    ],
+    "restore": [
+      { "source": "wet_cloth_wrap", "effect": "melt rate x0.5" },
+      { "source": "ice_refill", "effect": "reset to 4 C" },
+      { "source": "protect_verb", "effect": "blocks sun, halves shock chance, slows movement" }
+    ]
+  },
+
+  "paths": {
+    "P1_HIGHWAY": "The Highway Embankment",
+    "P2_RAILWAY": "The Old Railway Line",
+    "P3_MARKET": "The Drowned Market",
+    "P4_RIVER": "The River",
+    "P5_RELIEF_CAMP": "The Relief Camp Road",
+    "D1_TEMPLE_HILL": "Temple Hill (dead end)",
+    "D2_MANGROVE_CUT": "The Mangrove Cut (dead end)",
+    "S1_FERRY_ROPE": "The Ferry Rope (secret)"
+  },
+
+  "core_items": [
+    {
+      "id": "L1_CORE_COOLER",
+      "name": "Hospital Cooler Box",
+      "type": "cargo",
+      "tags": ["MEDICAL"],
+      "slots": 0,
+      "charges": null,
+      "description": "Blue plastic cooler: six vials of antivenom on melting ice, with a thermometer strip stuck to the lid.",
+      "uses": ["The delivery", "Thermometer strip shows temperature (blue/amber/red)"],
+      "opens": [],
+      "barter_value": 0
+    },
+    {
+      "id": "L1_CORE_LEELA_NOTE",
+      "name": "Nurse Leela's Note",
+      "type": "clue",
+      "tags": ["NAVIGATION"],
+      "slots": 1,
+      "charges": null,
+      "description": "\"East past the temple tank. The old railway might still be above water. Shortcut over Temple Hill? Before midnight.\" The rain has smudged half of it.",
+      "uses": ["Points toward P2 and D1", "Its smudged words can be made clearer by asking NPCs"],
+      "opens": ["P2_RAILWAY", "D1_TEMPLE_HILL"],
+      "barter_value": 0
+    },
+    {
+      "id": "L1_CORE_RELAY_ENVELOPE",
+      "name": "Relay Envelope",
+      "type": "relay",
+      "tags": [],
+      "slots": 1,
+      "charges": null,
+      "description": "A yellowed envelope sealed with red wax. Addressed only: \"To M.\" Left at the hospital by an old woman.",
+      "uses": ["Carried to the end of the level", "Add one line at the Relay Handoff"],
+      "opens": [],
+      "barter_value": 0
+    }
+  ],
+
+  "kits": [
+    {
+      "kit_id": "L1_K1_APPRENTICE",
+      "name": "The Pharmacist's Apprentice",
+      "protagonist": {
+        "name": "Kavya",
+        "age": 19,
+        "background": "Pharmacy student who works night shifts at Ambara District Hospital.",
+        "personal_stake": "She packed the vials and blames herself that there are only six.",
+        "look": "Hospital scrubs under a raincoat, hair tied back, ID lanyard",
+        "voice_tone": "Precise, anxious, determined"
+      },
+      "known_route": "P5_RELIEF_CAMP",
+      "cash": 80,
+      "npc_reactions": { "CAPT_RATHORE": "respects", "CAMP_DOCTOR": "respects", "ANWAR": "neutral", "ICE_WALA": "neutral" },
+      "items": [
+        {
+          "id": "L1_K1_HOSPITAL_ID",
+          "name": "Hospital ID Card",
+          "type": "key",
+          "tags": ["AUTHORITY", "MEDICAL"],
+          "slots": 1,
+          "charges": null,
+          "description": "Laminated staff card with a slightly blurry photo.",
+          "uses": ["Board the army boat without a bluff", "Officials and the camp doctor listen to you"],
+          "opens": ["P5_RELIEF_CAMP"],
+          "barter_value": 0
+        },
+        {
+          "id": "L1_K1_MED_SATCHEL",
+          "name": "Medical Satchel",
+          "type": "tool",
+          "tags": ["MEDICAL"],
+          "slots": 1,
+          "charges": 3,
+          "description": "Pressure bandages, splints, saline.",
+          "uses": ["Stabilize Old Velu without giving vials (buys him time until the army medic arrives)", "Treat injured NPCs (the Joseph family's father)"],
+          "opens": [],
+          "barter_value": 30
+        },
+        {
+          "id": "L1_K1_THERMOMETER",
+          "name": "Digital Thermometer",
+          "type": "tool",
+          "tags": ["MEDICAL", "PROTECT"],
+          "slots": 1,
+          "charges": null,
+          "description": "Clips inside the cooler lid.",
+          "uses": ["Shows the exact cooler temperature instead of just a color"],
+          "opens": [],
+          "barter_value": 10
+        },
+        {
+          "id": "L1_K1_GLUCOSE",
+          "name": "Glucose Packets",
+          "type": "consumable",
+          "tags": ["MEDICAL", "BARTER"],
+          "slots": 1,
+          "charges": 4,
+          "description": "Small paper sachets.",
+          "uses": ["Restore stamina", "Give to a fainting child at the camp", "Barter"],
+          "opens": [],
+          "barter_value": 5
+        },
+        {
+          "id": "L1_K1_UMBRELLA",
+          "name": "Big Black Umbrella",
+          "type": "tool",
+          "tags": ["PROTECT"],
+          "slots": 1,
+          "charges": null,
+          "description": "A sturdy old umbrella from the hospital lost-and-found.",
+          "uses": ["Shades the cooler while walking (melt x0.75)", "Hook to pull floating items closer"],
+          "opens": [],
+          "barter_value": 10
+        }
+      ]
+    },
+    {
+      "kit_id": "L1_K2_RIDER",
+      "name": "The Delivery Rider",
+      "protagonist": {
+        "name": "Raju",
+        "age": 24,
+        "background": "Food-delivery rider who knows every alley, tea stall and shortcut in Ambara.",
+        "personal_stake": "Meena's older brother rides with him; Raju promised to bring help.",
+        "look": "Branded delivery jacket, helmet with a cracked visor, flip-flops",
+        "voice_tone": "Fast-talking, funny, more scared than he lets on"
+      },
+      "known_route": "P3_MARKET",
+      "cash": 220,
+      "npc_reactions": { "ICE_WALA": "respects", "LORRY_DRIVER": "respects", "CAPT_RATHORE": "dismissive", "ANWAR": "neutral" },
+      "items": [
+        {
+          "id": "L1_K2_SCOOTER",
+          "name": "Old Scooter",
+          "type": "ride",
+          "tags": ["SPEED"],
+          "slots": 0,
+          "charges": null,
+          "description": "Dented, loud, 40% fuel. Coughs in deep water.",
+          "uses": ["Ride flooded streets up to knee-deep", "Fastest way through the market before 5 PM", "Push it as a float in an emergency (once)"],
+          "opens": ["P1_HIGHWAY", "P3_MARKET"],
+          "barter_value": 120
+        },
+        {
+          "id": "L1_K2_PHONE",
+          "name": "Cracked Phone",
+          "type": "tool",
+          "tags": ["SIGNAL", "SOCIAL"],
+          "slots": 1,
+          "charges": 23,
+          "description": "Battery 23%. The map app has no data. Signal comes and goes.",
+          "uses": ["Call contacts on high ground (a tea-stall owner, a cousin in the army camp)", "Torch (drains battery)", "Photograph the note to read it later"],
+          "opens": [],
+          "barter_value": 40
+        },
+        {
+          "id": "L1_K2_PONCHO",
+          "name": "Rain Poncho",
+          "type": "tool",
+          "tags": ["PROTECT"],
+          "slots": 1,
+          "charges": null,
+          "description": "Big enough to cover rider and cooler.",
+          "uses": ["Pads the cooler (lower crack chance)", "Keeps rain off"],
+          "opens": [],
+          "barter_value": 10
+        },
+        {
+          "id": "L1_K2_BUNGEE",
+          "name": "Bungee Cords",
+          "type": "tool",
+          "tags": ["SPEED", "PROTECT"],
+          "slots": 1,
+          "charges": null,
+          "description": "Three stretchy cords with hooks.",
+          "uses": ["Strap the cooler to the scooter (no shock while riding)", "Short rope substitute for small gaps (not the bridge)"],
+          "opens": [],
+          "barter_value": 10
+        },
+        {
+          "id": "L1_K2_TIPS",
+          "name": "Tip Jar Cash",
+          "type": "barter",
+          "tags": ["BARTER", "SOCIAL"],
+          "slots": 1,
+          "charges": null,
+          "description": "A week of tips in a plastic pouch.",
+          "uses": ["Pay Ice-Wala, the lorry driver or Anwar", "Bribe your way into the boat queue"],
+          "opens": [],
+          "barter_value": 0
+        }
+      ]
+    },
+    {
+      "kit_id": "L1_K3_BOATMANS_DAUGHTER",
+      "name": "The Boatman's Daughter",
+      "protagonist": {
+        "name": "Selvi",
+        "age": 16,
+        "background": "Grew up on the Vellora; can read the river better than most adults.",
+        "personal_stake": "Her father went to check his boats at the bridge and hasn't come back.",
+        "look": "School uniform skirt over shorts, bare feet, a rope coiled on her shoulder",
+        "voice_tone": "Quiet, sharp, stubborn"
+      },
+      "known_route": "P4_RIVER",
+      "cash": 40,
+      "npc_reactions": { "ANWAR": "respects", "TEMPLE_PRIEST": "respects", "CAPT_RATHORE": "dismissive", "ICE_WALA": "dismissive" },
+      "items": [
+        {
+          "id": "L1_K3_CORACLE",
+          "name": "Father's Coracle",
+          "type": "ride",
+          "tags": ["WATER", "WATER"],
+          "slots": 0,
+          "charges": null,
+          "description": "A round bamboo-and-tar river boat. Spins if you don't know how to paddle it. Selvi does.",
+          "uses": ["Cross the river directly", "Float for the ferry rope", "Carry the Joseph family's youngest child to the roof"],
+          "opens": ["P4_RIVER", "S1_FERRY_ROPE"],
+          "barter_value": 0
+        },
+        {
+          "id": "L1_K3_ROPE",
+          "name": "Coil of Rope",
+          "type": "tool",
+          "tags": ["SURVIVAL", "CLIMB"],
+          "slots": 1,
+          "charges": null,
+          "description": "Fifteen meters of rough coir rope.",
+          "uses": ["Climb across the collapsed bridge gap", "Rescue her father or Anwar's brother", "Tie the coracle", "Barter (Anwar wants it)"],
+          "opens": ["P1_HIGHWAY"],
+          "barter_value": 25
+        },
+        {
+          "id": "L1_K3_FISHING_NET",
+          "name": "Fishing Net",
+          "type": "tool",
+          "tags": ["WATER", "PROTECT"],
+          "slots": 1,
+          "charges": null,
+          "description": "Folded small. Smells like the river.",
+          "uses": ["Wrap the cooler (lower crack chance)", "Catch floating items", "Tangle a looter's feet"],
+          "opens": [],
+          "barter_value": 15
+        },
+        {
+          "id": "L1_K3_TORCH",
+          "name": "Weak Torch",
+          "type": "tool",
+          "tags": ["LIGHT"],
+          "slots": 1,
+          "charges": 40,
+          "description": "Old batteries. Flickers when shaken.",
+          "uses": ["Light after dusk", "Signal Anwar's boat"],
+          "opens": [],
+          "barter_value": 10
+        },
+        {
+          "id": "L1_K3_DRIED_FISH",
+          "name": "Dried Fish Bundle",
+          "type": "barter",
+          "tags": ["BARTER", "SURVIVAL"],
+          "slots": 1,
+          "charges": 3,
+          "description": "Wrapped in banana leaf.",
+          "uses": ["Barter with camp families and the lorry driver", "Distract a guard dog in the market"],
+          "opens": [],
+          "barter_value": 10
+        }
+      ]
+    }
+  ],
+
+  "world_pickups": [
+    { "id": "L1_PU_TOWEL", "name": "Thick Towel", "type": "tool", "tags": ["PROTECT"], "slots": 1, "charges": null, "description": "A gift from the Joseph family.", "uses": ["Pad the cooler", "Wet it for the evaporative-cooling trick"], "opens": [], "barter_value": 5 },
+    { "id": "L1_PU_TYRE_TUBE", "name": "Tyre Inner Tube", "type": "tool", "tags": ["WATER"], "slots": 2, "charges": null, "description": "From the stranded train. Patched twice.", "uses": ["Float for the ferry rope", "Float the cooler while wading"], "opens": ["S1_FERRY_ROPE"], "barter_value": 15 },
+    { "id": "L1_PU_ICE_BAG", "name": "Bag of Ice", "type": "consumable", "tags": ["MEDICAL"], "slots": 1, "charges": 1, "description": "From the fish market or Ice-Wala.", "uses": ["Reset the cooler to 4 C"], "opens": [], "barter_value": 20 },
+    { "id": "L1_PU_ROPE", "name": "Lorry Rope", "type": "tool", "tags": ["SURVIVAL", "CLIMB"], "slots": 1, "charges": null, "description": "Bought or bartered from the lorry driver on the highway.", "uses": ["Same as Selvi's rope"], "opens": ["P1_HIGHWAY"], "barter_value": 25 },
+    { "id": "L1_PU_BRASS_LAMP", "name": "Brass Temple Lamp", "type": "tool", "tags": ["LIGHT", "LORE"], "slots": 1, "charges": null, "description": "Given by the temple priest (Temple Hill Echo).", "uses": ["Steady light that rain won't put out"], "opens": [], "barter_value": 0 }
+  ],
+
+  "relay_token_options": [
+    {
+      "item": { "id": "L1_TOKEN_MEENAS_DRAWING", "name": "Meena's Drawing", "type": "memento", "tags": ["FAMILY"], "slots": 1, "charges": null, "description": "Crayon on a school page: a courier with a blue box, under a rainbow." },
+      "condition": "ending in [TWO_LIVES, FULL_COURSE]",
+      "level5_use": "Resolve +25 once. Show it to Maren to open the 'what I was doing when I wasn't home' dialogue."
+    },
+    {
+      "item": { "id": "L1_TOKEN_EMPTY_COOLER", "name": "The Empty Cooler Box", "type": "tool", "tags": ["WATER", "PROTECT"], "slots": 2, "charges": null, "description": "Scratched, dented, still smells of the river." },
+      "condition": "always",
+      "level5_use": "Floats: carry the letter across the flooded rail tunnel. Sit on it to rest (restores Breath)."
+    },
+    {
+      "item": { "id": "L1_TOKEN_BRASS_LAMP", "name": "Brass Temple Lamp", "type": "tool", "tags": ["LIGHT", "LORE"], "slots": 1, "charges": null, "description": "The priest's lamp." },
+      "condition": "echo_found D1_TEMPLE_HILL",
+      "level5_use": "Light radius in fog. Can flash the old lamp code to Maren (weak signal)."
+    }
+  ],
+
+  "relay_letter_lines": [
+    { "text": "The water took every road, so we made new ones.", "condition": "always" },
+    { "text": "I carried cold through the heat. Some love looks like that.", "condition": "ending in [FULL_COURSE, TWO_LIVES]" },
+    { "text": "I gave away what I needed, and it was still enough.", "condition": "ending == TWO_LIVES AND gave_vials_to_velu" },
+    { "text": "I was late. I'm sorry. I still went.", "condition": "ending in [THIN_LINE, TOO_LATE]" }
+  ],
+
+  "endings": {
+    "TWO_LIVES": "Velu saved (gave him 2 vials, or stabilized him with the Medical Satchel) AND arrived with 4 safe-cold vials before 23:00",
+    "FULL_COURSE": ">= 4 viable doses before 23:00",
+    "THIN_LINE": "2-3 viable doses, or arrival 23:00-01:00",
+    "TOO_LATE": "< 2 viable doses, or arrival after 01:00"
+  }
+}

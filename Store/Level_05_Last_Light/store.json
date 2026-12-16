@@ -1,0 +1,271 @@
+{
+  "level": 5,
+  "level_id": "L5_LAST_LIGHT",
+  "title": "Last Light",
+  "theme": "Forgiveness",
+  "setting": "The Greywater Coast: Kittering, the moor, the cliffs, Morrow Isle",
+  "start": "Kittering bus stop",
+  "destination": "Morrow Point Lighthouse (Maren's door)",
+  "time": { "start": "18:00", "soft_deadline": "07:00" },
+  "satchel": { "slots": 8 },
+  "store_mode": "fixed_protagonist_plus_relay_tokens",
+
+  "fixed_protagonist": {
+    "name": "Iris Calloway",
+    "age": 74,
+    "background": "The last Postmistress of the Relay. Narrator of every prologue. Left Kittering twenty years ago after her husband Tom drowned.",
+    "personal_stake": "Delivering her own letter to her daughter Maren.",
+    "look": "Oilskin coat, grey braid, the old leather Relay satchel, a cane",
+    "voice_tone": "Dry, warm, guarded; the narrator's voice, now unsteady",
+    "known_route": "P5_OLD_POST_OFFICE",
+    "npc_reactions": { "MAREN": "hostile", "CALLUM": "hostile", "MRS_DOYLE": "respects" }
+  },
+
+  "cargo": {
+    "id": "L5_CORE_RELAY_LETTER",
+    "name": "The Relay Letter",
+    "condition": {
+      "resolve": { "min": 0, "max": 100, "start": 50 },
+      "breath": { "min": 0, "max": 100, "start": 100 },
+      "fog_density": "inverse of resolve (resolve 100 = light haze, resolve 0 = 5 m visibility)"
+    },
+    "decay": [
+      { "cause": "idle_too_long", "effect": "resolve -1 per 10s after 60s idle" },
+      { "cause": "painful_memory_unprepared", "effect": "resolve -15" },
+      { "cause": "doubting_npc", "effect": "resolve -5" },
+      { "cause": "lost_on_moor", "effect": "resolve -1 per 15s" },
+      { "cause": "slopes_wind_cold_hurrying", "effect": "breath drain" }
+    ],
+    "restore": [
+      { "source": "echo_understood", "effect": "resolve +10 to +25" },
+      { "source": "relay_token_memory", "effect": "resolve +5 to +25 (see token uses)" },
+      { "source": "kindness_to_townsfolk", "effect": "resolve +5" },
+      { "source": "hearth_rest", "effect": "resolve +10, breath full" },
+      { "source": "protect_verb", "effect": "hold letter, breathe: resolve +1/s, breath +2/s, can't move" }
+    ],
+    "at_zero_resolve": "Detour: Iris sits down; a memory of one earlier courier plays; resolve set to 25; time lost",
+    "at_zero_breath": "Detour: Iris collapses; wakes at the nearest hearth or Mrs. Doyle's pub; time lost"
+  },
+
+  "tides": [
+    { "window": "19:30-21:00", "state": "low", "effect": "P1_CAUSEWAY open" },
+    { "window": "21:00-05:30", "state": "high", "effect": "P1_CAUSEWAY closed" },
+    { "window": "23:15-23:45", "state": "mid", "effect": "S1_SMUGGLERS_STAIR cave reachable" },
+    { "window": "05:30-07:00", "state": "low", "effect": "P1_CAUSEWAY open (dawn)" }
+  ],
+
+  "paths": {
+    "P1_CAUSEWAY": "The Tidal Causeway",
+    "P2_HARBOR_FERRY": "The Harbor & the Ferryman",
+    "P3_CLIFF_RAILWAY": "The Cliff Railway & Cable Car",
+    "P4_MOOR": "The Moor",
+    "P5_OLD_POST_OFFICE": "The Old Post Office (memory hub)",
+    "D1_WRECK_BEACH": "Wreck Beach (dead end)",
+    "D2_FALSE_LIGHTS": "The False Lights (dead end)",
+    "S1_SMUGGLERS_STAIR": "The Smugglers' Stair (secret)"
+  },
+
+  "core_items": [
+    {
+      "id": "L5_CORE_RELAY_LETTER",
+      "name": "The Relay Letter",
+      "type": "cargo",
+      "tags": ["FAMILY"],
+      "slots": 0,
+      "charges": null,
+      "description": "Iris's twenty-year-old letter to Maren, and four lines added by four strangers.",
+      "uses": ["The delivery", "Read aloud at the finale"],
+      "opens": [],
+      "barter_value": 0
+    },
+    {
+      "id": "L5_CORE_CANE",
+      "name": "Walking Cane",
+      "type": "tool",
+      "tags": ["SURVIVAL", "NAVIGATION"],
+      "slots": 1,
+      "charges": null,
+      "description": "Blackthorn, silver-tipped. Tom carved the handle.",
+      "uses": ["Breath drain on rough ground -25%", "Test bog depth and quicksand before stepping"],
+      "opens": ["P4_MOOR", "P1_CAUSEWAY"],
+      "barter_value": 0
+    },
+    {
+      "id": "L5_CORE_OILSKIN",
+      "name": "Oilskin Coat",
+      "type": "tool",
+      "tags": ["WARMTH", "PROTECT"],
+      "slots": 1,
+      "charges": null,
+      "description": "Old yellow fisherman's coat with a deep inside pocket for letters.",
+      "uses": ["Cold and wind drain -25%", "Letter immune to spray and drizzle"],
+      "opens": [],
+      "barter_value": 0
+    },
+    {
+      "id": "L5_CORE_HEART_PILLS",
+      "name": "Heart Pills",
+      "type": "consumable",
+      "tags": ["MEDICAL"],
+      "slots": 1,
+      "charges": 3,
+      "description": "A small tin. She counts them more often than she'd admit.",
+      "uses": ["Breath restored to full"],
+      "opens": [],
+      "barter_value": 0
+    },
+    {
+      "id": "L5_CORE_PHOTO_MAREN",
+      "name": "Photo of Maren, Age 7",
+      "type": "memento",
+      "tags": ["FAMILY"],
+      "slots": 1,
+      "charges": 1,
+      "description": "Maren on the harbor wall holding a toy lighthouse, gap-toothed and grinning.",
+      "uses": ["Resolve +15 once", "Opens the 'Maren's Room' Echo dialogue"],
+      "opens": [],
+      "barter_value": 0
+    },
+    {
+      "id": "L5_CORE_POST_OFFICE_KEY",
+      "name": "Brass Key to the Old Post Office",
+      "type": "key",
+      "tags": ["LORE"],
+      "slots": 1,
+      "charges": null,
+      "description": "Kept on a string around her neck for twenty years.",
+      "uses": ["Unlock the Old Post Office memory hub"],
+      "opens": ["P5_OLD_POST_OFFICE"],
+      "barter_value": 0
+    }
+  ],
+
+  "kits": [],
+
+  "relay_token_slots": [
+    {
+      "from_level": 1,
+      "default": "L1_TOKEN_EMPTY_COOLER",
+      "options": {
+        "L1_TOKEN_MEENAS_DRAWING": {
+          "name": "Meena's Drawing",
+          "tags": ["FAMILY"],
+          "level5_uses": ["Resolve +25 once", "Show Maren: opens the 'what I was doing when I wasn't home' dialogue", "Softens Callum"],
+          "opens": ["P2_HARBOR_FERRY"]
+        },
+        "L1_TOKEN_EMPTY_COOLER": {
+          "name": "The Empty Cooler Box",
+          "tags": ["WATER", "PROTECT"],
+          "level5_uses": ["Float the letter and Iris's satchel across the flooded rail tunnel", "Portable seat: rest anywhere (Breath +)"],
+          "opens": ["P3_CLIFF_RAILWAY"]
+        },
+        "L1_TOKEN_BRASS_LAMP": {
+          "name": "Brass Temple Lamp",
+          "tags": ["LIGHT", "LORE"],
+          "level5_uses": ["Light radius in fog", "Flash the lamp code to Maren (weak: only works within 300 m)"],
+          "opens": []
+        }
+      }
+    },
+    {
+      "from_level": 2,
+      "default": "L2_TOKEN_MATCHBOOK",
+      "options": {
+        "L2_TOKEN_PRESS_PASS": {
+          "name": "Noor's Press Pass",
+          "tags": ["AUTHORITY"],
+          "level5_uses": ["Enter the Harbour Office archive: the coroner's report on Tom's death (Callum was the boy he saved)", "Unlocks the truth line at the finale"],
+          "opens": ["P2_HARBOR_FERRY"]
+        },
+        "L2_TOKEN_SPRAY_PAINT": {
+          "name": "Spray Paint Can",
+          "tags": ["NAVIGATION"],
+          "level5_uses": ["Mark stones on the moor; marks appear in the journal", "Prevents the False Lights loop"],
+          "opens": ["P4_MOOR"]
+        },
+        "L2_TOKEN_MATCHBOOK": {
+          "name": "Lam's Burnt Matchbook",
+          "tags": ["LIGHT"],
+          "level5_uses": ["Light the shepherd's hearth (rest, Resolve +10)", "Light a signal fire on the headland: Maren sees it"],
+          "opens": []
+        }
+      }
+    },
+    {
+      "from_level": 3,
+      "default": "L3_TOKEN_BRASS_COMPASS",
+      "options": {
+        "L3_TOKEN_BRASS_COMPASS": {
+          "name": "Ezra's Brass Compass",
+          "tags": ["NAVIGATION", "NAVIGATION"],
+          "level5_uses": ["True north in fog; no fog disorientation", "Iris recognizes it: she gave it to Ezra (Resolve +10, a memory)"],
+          "opens": ["P4_MOOR"]
+        },
+        "L3_TOKEN_LAST_MAP": {
+          "name": "The Last Map",
+          "tags": ["NAVIGATION", "LORE"],
+          "level5_uses": ["Ezra's 1962 survey of this coast: safe bog path on the moor", "Reveals the Smugglers' Stair"],
+          "opens": ["P4_MOOR", "S1_SMUGGLERS_STAIR"]
+        },
+        "L3_TOKEN_HARMONICA": {
+          "name": "Ezra's Harmonica",
+          "tags": ["FAMILY", "SIGNAL"],
+          "level5_uses": ["Play 'The Relay Song': Tom used to play it on his boat", "Callum agrees to sail", "Maren hears it through the fog (finale bonus)", "Resolve +15"],
+          "opens": ["P2_HARBOR_FERRY"]
+        }
+      }
+    },
+    {
+      "from_level": 4,
+      "default": "L4_TOKEN_BONE_WHISTLE",
+      "options": {
+        "L4_TOKEN_SHRINE_LANTERN": {
+          "name": "The Shrine Lantern",
+          "tags": ["LIGHT", "LIGHT", "SIGNAL"],
+          "level5_uses": ["Strongest light in fog", "Signal Maren from the causeway with the lamp code: she lights the lighthouse in reply, and its beam becomes a landmark"],
+          "opens": ["P1_CAUSEWAY"]
+        },
+        "L4_TOKEN_BONE_WHISTLE": {
+          "name": "Herder's Bone Whistle",
+          "tags": ["SIGNAL"],
+          "level5_uses": ["Maren's dog Skipper barks back: directional sound toward the isle", "Find Callum's nephew Finn on the moor"],
+          "opens": ["P1_CAUSEWAY"]
+        },
+        "L4_TOKEN_ICE_AXE": {
+          "name": "Ice Axe",
+          "tags": ["CLIMB"],
+          "level5_uses": ["Climb around the collapsed rail tunnel", "Free the cable car's jammed brake"],
+          "opens": ["P3_CLIFF_RAILWAY"]
+        }
+      }
+    }
+  ],
+
+  "world_pickups": [
+    { "id": "L5_PU_CORONER_REPORT", "name": "Coroner's Report (copy)", "type": "key", "tags": ["LORE"], "slots": 1, "charges": null, "description": "From the Harbour Office archive. Tom went out to save a stranded boat. The rescued boy: Callum Reid, 15.", "uses": ["Changes Callum's dialogue", "Unlocks the truth line in the finale", "Resolve +20"], "opens": ["P2_HARBOR_FERRY"], "barter_value": 0 },
+    { "id": "L5_PU_LAMP_CODE_CARD", "name": "The Lamp Code Card", "type": "clue", "tags": ["SIGNAL", "FAMILY"], "slots": 1, "charges": null, "description": "In Maren's childhood handwriting: \"Three long = come home. Two short = I'm OK.\"", "uses": ["Teaches the lamp code used with any LIGHT token"], "opens": [], "barter_value": 0 },
+    { "id": "L5_PU_TIDE_ALMANAC", "name": "Tom's Tide Almanac", "type": "clue", "tags": ["NAVIGATION", "LORE"], "slots": 1, "charges": null, "description": "Tide tables with notes in Tom's hand, and a sketch of a sea cave under the lighthouse.", "uses": ["Exact tide times appear in the journal", "Reveals the Smugglers' Stair"], "opens": ["S1_SMUGGLERS_STAIR"], "barter_value": 0 },
+    { "id": "L5_PU_TOY_LIGHTHOUSE", "name": "Maren's Toy Lighthouse", "type": "memento", "tags": ["FAMILY"], "slots": 1, "charges": null, "description": "From Maren's old room. The paint is worn off the top where she held it.", "uses": ["Give to Maren at the door (finale bonus)", "Resolve +10"], "opens": [], "barter_value": 0 }
+  ],
+
+  "echoes": {
+    "E1_MARENS_ROOM": "Old Post Office: Maren's childhood room (Resolve +15)",
+    "E2_LAMP_CODE": "Old Post Office: the lamp code (teaches signaling)",
+    "E3_TOMS_ALMANAC": "Old Post Office: Tom's almanac (reveals S1)",
+    "E4_TOM": "Wreck Beach: Tom (Resolve -15 then +30 if seen through)",
+    "E5_THE_COURIERS": "False Lights: the couriers' voices (Resolve +10)"
+  },
+
+  "relay_letter_lines": [
+    { "text": "The last mile is always the longest. Walk it anyway.", "condition": "always" },
+    { "text": "I came the long way. It was the only way I knew.", "condition": "always" },
+    { "text": "Every road was a story. This one was mine.", "condition": "always" }
+  ],
+
+  "endings": {
+    "THE_LIGHT_COMES_ON": "Resolve >= 60 at the door AND >= 2 Level 5 Echoes",
+    "THROUGH_THE_DOOR": "Resolve 30-59 at the door",
+    "LEFT_ON_THE_STEP": "Resolve < 30 at the door, OR arrival after 07:00",
+    "THE_RELAY_LIVES": "Hopeful ending in every earlier level (L1: FULL_COURSE/TWO_LIVES, L2: FRONT_PAGE, L3: HOMECOMING/RUTH/THE_LAST_MAP, L4: GREEN_FIRE/NEW_KEEPER) AND THE_LIGHT_COMES_ON AND E1+E2+E3 found"
+  }
+}

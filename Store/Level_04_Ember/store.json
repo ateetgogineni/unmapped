@@ -1,0 +1,411 @@
+{
+  "level": 4,
+  "level_id": "L4_EMBER",
+  "title": "Ember",
+  "theme": "Faith",
+  "setting": "The Kaldera Range on the winter solstice, in a blizzard",
+  "start": "Hollowmere village shrine",
+  "destination": "The Watchfire tower on Grey Tooth Ridge",
+  "time": { "start": "16:00", "soft_deadline": "00:00" },
+  "satchel": { "slots": 8 },
+  "currency_note": "No cash economy on the mountain. Barter only.",
+
+  "cargo": {
+    "id": "L4_CORE_SHRINE_LANTERN",
+    "name": "The Shrine Lantern",
+    "condition": {
+      "flame": { "min": 0, "max": 100, "start": 100 },
+      "oil_minutes_ingame": 180,
+      "matches": 6,
+      "relight_cost": { "matches": 1, "oil_minutes_ingame": 10 },
+      "green_requires": "shrine oil OR any oil + copper crystals"
+    },
+    "decay": [
+      { "cause": "wind_gust", "effect": "flame -5 to -30 by exposure" },
+      { "cause": "snow_exposure", "effect": "flame -1 per 10s outside shelter" },
+      { "cause": "hard_fall", "effect": "flame -60; may go out" },
+      { "cause": "submersion", "effect": "flame out; oil -20 min" },
+      { "cause": "burning", "effect": "oil -1 min per in-game minute" }
+    ],
+    "restore": [
+      { "source": "protect_verb", "effect": "cup inside coat: blocks most wind; slow; no climbing" },
+      { "source": "shelter", "effect": "flame +10 per 5s (shrines, caves, huts, Old Moss's lee)" },
+      { "source": "oil_refill", "effect": "shrine oil cache, Nima's flask, Old Uri" }
+    ],
+    "player_warmth": {
+      "min": 0, "max": 100, "start": 100,
+      "drain": ["cold (-1 per 10s)", "wind (x2)", "wet (x3)"],
+      "restore": ["shelter", "fire", "warm clothing (WARMTH tag)", "barley tea"],
+      "at_zero": "Detour: wake in a shelter, time lost, flame may be out"
+    }
+  },
+
+  "paths": {
+    "P1_PILGRIM_STAIRS": "The Pilgrim Stairs",
+    "P2_LAKE_SHEL": "Lake Shel",
+    "P3_AVALANCHE_GULLY": "The Avalanche Gully",
+    "P4_HERMITS_CAVE": "The Old Mine Road & the Hermit's Cave",
+    "P5_HERDERS_TRAIL": "The Herders' Trail",
+    "D1_ROPE_BRIDGE": "The Rope Bridge (dead end)",
+    "D2_ICE_CAVE": "The Glowing Ice Cave (dead end)",
+    "S1_KEEPERS_CHAIN": "The Keeper's Chain (secret)"
+  },
+
+  "core_items": [
+    {
+      "id": "L4_CORE_SHRINE_LANTERN",
+      "name": "The Shrine Lantern",
+      "type": "cargo",
+      "tags": ["LIGHT"],
+      "slots": 0,
+      "charges": null,
+      "description": "Old brass and thick glass. The flame inside burns a soft, impossible green.",
+      "uses": ["The delivery", "Light source (green)", "Lights the Watchfire"],
+      "opens": [],
+      "barter_value": 0
+    },
+    {
+      "id": "L4_CORE_SHRINE_OIL",
+      "name": "Shrine Oil",
+      "type": "consumable",
+      "tags": ["LIGHT"],
+      "slots": 1,
+      "charges": 180,
+      "description": "Copper-salted oil in a clay flask. About three hours of burning.",
+      "uses": ["Fuel for the lantern", "Required for a green relight"],
+      "opens": [],
+      "barter_value": 0
+    },
+    {
+      "id": "L4_CORE_MATCHES",
+      "name": "Six Matches",
+      "type": "consumable",
+      "tags": ["LIGHT"],
+      "slots": 1,
+      "charges": 6,
+      "description": "In a waxed paper twist.",
+      "uses": ["Relight the lantern (1 match + oil)", "Light a shelter fire"],
+      "opens": [],
+      "barter_value": 5
+    },
+    {
+      "id": "L4_CORE_BRAM_NOTEBOOK",
+      "name": "Keeper Bram's Notebook",
+      "type": "clue",
+      "tags": ["LORE", "NAVIGATION"],
+      "slots": 1,
+      "charges": null,
+      "description": "\"The Stairs are safe until Windgate. Never cross Shel after dark. The Gully speaks before it falls.\" A Relay chalk mark inside the cover.",
+      "uses": ["Warnings for P1, P2, P3", "Partial sketches of the Stairs appear in the journal"],
+      "opens": ["P1_PILGRIM_STAIRS", "D1_ROPE_BRIDGE"],
+      "barter_value": 0
+    },
+    {
+      "id": "L4_CORE_RELAY_ENVELOPE",
+      "name": "Relay Envelope",
+      "type": "relay",
+      "tags": [],
+      "slots": 1,
+      "charges": null,
+      "description": "Red wax, \"To M.\" Three lines added. The paper is soft from travel.",
+      "uses": ["Carried to the end of the level", "Add one line at the Relay Handoff"],
+      "opens": [],
+      "barter_value": 0
+    }
+  ],
+
+  "kits": [
+    {
+      "kit_id": "L4_K1_NOVICE",
+      "name": "The Shrine Novice",
+      "protagonist": {
+        "name": "Nima",
+        "age": 15,
+        "background": "Youngest novice at the Hollowmere shrine. Knows every legend and every shrine on the Stairs.",
+        "personal_stake": "The Abbess chose her. She's terrified of failing.",
+        "look": "Maroon wool robes, felt boots, prayer beads wrapped around one wrist",
+        "voice_tone": "Earnest, quiet, braver than she believes"
+      },
+      "known_route": "P1_PILGRIM_STAIRS",
+      "npc_reactions": { "ABBESS_SEREN": "respects", "OLD_URI": "respects", "HERDERS": "respects" },
+      "items": [
+        {
+          "id": "L4_K1_SPARE_OIL",
+          "name": "Spare Shrine Oil Flask",
+          "type": "consumable",
+          "tags": ["LIGHT", "LIGHT"],
+          "slots": 1,
+          "charges": 90,
+          "description": "Filled secretly by the Abbess: \"In case my teacher was wrong.\"",
+          "uses": ["+90 minutes of green-flame oil"],
+          "opens": [],
+          "barter_value": 0
+        },
+        {
+          "id": "L4_K1_PRAYER_BEADS",
+          "name": "Prayer Beads",
+          "type": "tool",
+          "tags": ["LORE", "WARMTH"],
+          "slots": 1,
+          "charges": null,
+          "description": "108 beads of yak bone.",
+          "uses": ["Meditate at a spirit shrine: Warmth restored faster, nerves steadied (screen shake from cold stops)", "Count beads to time Windgate's gusts"],
+          "opens": [],
+          "barter_value": 5
+        },
+        {
+          "id": "L4_K1_WOOL_ROBES",
+          "name": "Heavy Wool Robes",
+          "type": "tool",
+          "tags": ["WARMTH", "WARMTH"],
+          "slots": 1,
+          "charges": null,
+          "description": "Layers of maroon wool.",
+          "uses": ["Cold drain -50% (with beads: Expert WARMTH)", "Wrap a freezing herder"],
+          "opens": [],
+          "barter_value": 10
+        },
+        {
+          "id": "L4_K1_SHRINE_BELL",
+          "name": "Shrine Bell",
+          "type": "tool",
+          "tags": ["SIGNAL", "LORE"],
+          "slots": 1,
+          "charges": null,
+          "description": "Small, bright-voiced bronze bell.",
+          "uses": ["Scare wolves", "Herders recognize it and call back", "DANGER: ringing it in the Gully triggers an avalanche"],
+          "opens": [],
+          "barter_value": 5
+        },
+        {
+          "id": "L4_K1_BOOK_OF_LEGENDS",
+          "name": "Book of Mountain Legends",
+          "type": "clue",
+          "tags": ["LORE"],
+          "slots": 1,
+          "charges": null,
+          "description": "Hand-copied stories: the Snow Walker, the Painted Wall, the keepers' chain.",
+          "uses": ["Marks which spirit shrines still have shelter", "Hints at the Ice Cave and the Keeper's Chain", "Old Uri trades oil for a story from it"],
+          "opens": ["D2_ICE_CAVE", "S1_KEEPERS_CHAIN"],
+          "barter_value": 0
+        },
+        {
+          "id": "L4_K1_BARLEY_CAKES",
+          "name": "Barley Cakes & Tea Flask",
+          "type": "consumable",
+          "tags": ["WARMTH", "BARTER"],
+          "slots": 1,
+          "charges": 3,
+          "description": "Roasted barley flour cakes and salted butter tea.",
+          "uses": ["Warmth +30", "Share with a herder", "Barter with Uri"],
+          "opens": [],
+          "barter_value": 5
+        }
+      ]
+    },
+    {
+      "kit_id": "L4_K2_HERDERS_SISTER",
+      "name": "The Herder's Sister",
+      "protagonist": {
+        "name": "Dawa",
+        "age": 19,
+        "background": "Herder's daughter. Has walked the high pastures every summer since she could walk.",
+        "personal_stake": "Her brother Tenzin is one of the five lost herders.",
+        "look": "Felt cloak, braided hair under a fur hat, sling at her belt",
+        "voice_tone": "Blunt, fearless, desperate underneath"
+      },
+      "known_route": "P5_HERDERS_TRAIL",
+      "npc_reactions": { "HERDERS": "respects", "ABBESS_SEREN": "neutral", "OLD_URI": "neutral" },
+      "items": [
+        {
+          "id": "L4_K2_OLD_MOSS",
+          "name": "Old Moss the Yak",
+          "type": "ride",
+          "tags": ["ANIMAL", "ANIMAL", "SURVIVAL"],
+          "slots": 0,
+          "charges": null,
+          "description": "Enormous, shaggy, unbothered. Has a saddle box that keeps the lantern out of the wind.",
+          "uses": ["Breaks trail in deep snow", "Lantern in the saddle box: no wind loss while riding", "Refuses thin ice and the Gully (a built-in warning)", "Shelter in his lee"],
+          "opens": ["P5_HERDERS_TRAIL"],
+          "barter_value": 0
+        },
+        {
+          "id": "L4_K2_BONE_WHISTLE",
+          "name": "Bone Whistle",
+          "type": "tool",
+          "tags": ["SIGNAL", "FAMILY"],
+          "slots": 1,
+          "charges": null,
+          "description": "Tenzin carved one for her and one for himself.",
+          "uses": ["Call herders; they answer and you hear which direction", "Tenzin answers with his own whistle pattern"],
+          "opens": ["P5_HERDERS_TRAIL"],
+          "barter_value": 0
+        },
+        {
+          "id": "L4_K2_SLING",
+          "name": "Herder's Sling",
+          "type": "tool",
+          "tags": ["SURVIVAL"],
+          "slots": 1,
+          "charges": null,
+          "description": "Braided yak hair.",
+          "uses": ["Scare wolves without hurting them", "Knock snow off a cornice to test it"],
+          "opens": [],
+          "barter_value": 3
+        },
+        {
+          "id": "L4_K2_DRIED_CHEESE",
+          "name": "Dried Yak Cheese",
+          "type": "consumable",
+          "tags": ["BARTER", "ANIMAL"],
+          "slots": 1,
+          "charges": 6,
+          "description": "Rock-hard cubes on a string.",
+          "uses": ["Warmth +10", "Feed Old Moss (he moves faster)", "Old Uri's favorite trade"],
+          "opens": [],
+          "barter_value": 4
+        },
+        {
+          "id": "L4_K2_FELT_CLOAK",
+          "name": "Herder's Felt Cloak",
+          "type": "tool",
+          "tags": ["WARMTH", "PROTECT"],
+          "slots": 1,
+          "charges": null,
+          "description": "Thick felt, smells of smoke.",
+          "uses": ["Cold drain -25%", "Better Protect: wind loss reduced further while cupping the lantern"],
+          "opens": [],
+          "barter_value": 8
+        }
+      ]
+    },
+    {
+      "kit_id": "L4_K3_CLIMBER",
+      "name": "The Stranded Climber",
+      "protagonist": {
+        "name": "Mila Kessler",
+        "age": 34,
+        "background": "Outsider mountaineer, snowed in at the Hollowmere inn after a failed expedition.",
+        "personal_stake": "Years ago she left a climbing partner behind in a storm. Not again.",
+        "look": "Red technical jacket, ice axe on her pack, sunburned nose",
+        "voice_tone": "Direct, skeptical of legends, kind in a hurry"
+      },
+      "known_route": "P3_AVALANCHE_GULLY",
+      "npc_reactions": { "ABBESS_SEREN": "dismissive", "OLD_URI": "hostile", "HERDERS": "neutral" },
+      "items": [
+        {
+          "id": "L4_K3_ICE_AXE",
+          "name": "Ice Axe & Crampons",
+          "type": "tool",
+          "tags": ["CLIMB", "CLIMB"],
+          "slots": 2,
+          "charges": null,
+          "description": "Technical axe, twelve-point crampons.",
+          "uses": ["Climb the Avalanche Gully and ice walls", "Self-arrest a slide (prevents fall damage to the lantern)", "Chop through the Ridge Hut's frozen door"],
+          "opens": ["P3_AVALANCHE_GULLY", "S1_KEEPERS_CHAIN"],
+          "barter_value": 0
+        },
+        {
+          "id": "L4_K3_ROPE",
+          "name": "60 m Dynamic Rope",
+          "type": "tool",
+          "tags": ["CLIMB", "SURVIVAL"],
+          "slots": 2,
+          "charges": null,
+          "description": "Bright orange.",
+          "uses": ["Rope across Lake Shel's weak zones (spread weight)", "Lower a herder from a ledge", "Rope-up on the Keeper's Chain"],
+          "opens": ["P2_LAKE_SHEL"],
+          "barter_value": 10
+        },
+        {
+          "id": "L4_K3_HEADLAMP",
+          "name": "Headlamp",
+          "type": "tool",
+          "tags": ["LIGHT", "TECH"],
+          "slots": 1,
+          "charges": 120,
+          "description": "Bright white LED. Battery drains in the cold.",
+          "uses": ["Strong light: read the ice after dark", "Hands-free light while climbing"],
+          "opens": ["P2_LAKE_SHEL"],
+          "barter_value": 10
+        },
+        {
+          "id": "L4_K3_STORM_LIGHTER",
+          "name": "Storm Lighter",
+          "type": "tool",
+          "tags": ["LIGHT"],
+          "slots": 1,
+          "charges": null,
+          "description": "Windproof jet lighter. An ordinary flame, until it touches shrine oil.",
+          "uses": ["Unlimited relights (still costs oil)", "Light an ordinary Watchfire if green oil runs out"],
+          "opens": [],
+          "barter_value": 10
+        },
+        {
+          "id": "L4_K3_SAT_MESSENGER",
+          "name": "Satellite Messenger (dead)",
+          "type": "tool",
+          "tags": ["TECH", "SIGNAL"],
+          "slots": 1,
+          "charges": 0,
+          "description": "Battery dead. The Ridge Hut has an old solar panel.",
+          "uses": ["Charge at the Ridge Hut, then send an SOS: a helicopter comes at dawn and saves herders still missing"],
+          "opens": [],
+          "barter_value": 0
+        },
+        {
+          "id": "L4_K3_THERMAL_BLANKET",
+          "name": "Thermal Blanket",
+          "type": "consumable",
+          "tags": ["WARMTH", "MEDICAL"],
+          "slots": 1,
+          "charges": 1,
+          "description": "Crinkly gold foil.",
+          "uses": ["Save a freezing herder instantly without sharing your fire"],
+          "opens": [],
+          "barter_value": 5
+        }
+      ]
+    }
+  ],
+
+  "world_pickups": [
+    { "id": "L4_PU_OIL_CACHE", "name": "Keeper's Oil Cache", "type": "consumable", "tags": ["LIGHT"], "slots": 1, "charges": 90, "description": "Found in the Glowing Ice Cave.", "uses": ["+90 minutes of shrine oil"], "opens": [], "barter_value": 0 },
+    { "id": "L4_PU_COPPER_CRYSTALS", "name": "Copper Crystals", "type": "consumable", "tags": ["LIGHT", "LORE"], "slots": 1, "charges": 2, "description": "Blue crystals from Old Uri's mine.", "uses": ["Turn any lamp oil green (2 uses)"], "opens": [], "barter_value": 0 },
+    { "id": "L4_PU_LAMP_OIL", "name": "Uri's Lamp Oil", "type": "consumable", "tags": ["LIGHT"], "slots": 1, "charges": 120, "description": "Ordinary oil in a dented tin.", "uses": ["Fuel (burns yellow unless mixed with copper crystals)"], "opens": [], "barter_value": 0 },
+    { "id": "L4_PU_BONE_WHISTLE", "name": "Herder's Bone Whistle", "type": "tool", "tags": ["SIGNAL"], "slots": 1, "charges": null, "description": "Given by a herder you rescued.", "uses": ["Call the remaining herders"], "opens": [], "barter_value": 0 },
+    { "id": "L4_PU_ICE_AXE", "name": "Old Ice Axe", "type": "tool", "tags": ["CLIMB"], "slots": 2, "charges": null, "description": "Wooden-shafted, from the Ridge Hut wall.", "uses": ["Climb short ice sections"], "opens": [], "barter_value": 0 }
+  ],
+
+  "relay_token_options": [
+    {
+      "item": { "id": "L4_TOKEN_SHRINE_LANTERN", "name": "The Shrine Lantern", "type": "tool", "tags": ["LIGHT", "LIGHT", "SIGNAL"], "slots": 1, "charges": null, "description": "Still faintly warm. The Abbess let it go: \"Light belongs to whoever carries it.\"" },
+      "condition": "ending in [GREEN_FIRE, NEW_KEEPER]",
+      "level5_use": "Strongest light in fog. Signal Maren from the causeway with the lamp code; she lights the lighthouse in reply and its beam becomes a landmark."
+    },
+    {
+      "item": { "id": "L4_TOKEN_BONE_WHISTLE", "name": "Herder's Bone Whistle", "type": "tool", "tags": ["SIGNAL"], "slots": 1, "charges": null, "description": "Carved yak bone, two notes." },
+      "condition": "kit == L4_K2_HERDERS_SISTER OR has L4_PU_BONE_WHISTLE",
+      "level5_use": "Whistle into the fog: Maren's dog Skipper barks back. Directional sound navigation to Morrow Isle."
+    },
+    {
+      "item": { "id": "L4_TOKEN_ICE_AXE", "name": "Ice Axe", "type": "tool", "tags": ["CLIMB"], "slots": 2, "charges": null, "description": "Scratched, reliable." },
+      "condition": "kit == L4_K3_CLIMBER OR has L4_PU_ICE_AXE",
+      "level5_use": "Climb the broken cliff-railway section; free the jammed cable car brake."
+    }
+  ],
+
+  "relay_letter_lines": [
+    { "text": "My hands were cold. I kept the flame warm anyway.", "condition": "always" },
+    { "text": "The dark is only as big as the light you refuse to carry.", "condition": "ending == GREEN_FIRE" },
+    { "text": "I couldn't save everyone. I went back for who I could.", "condition": "ending in [SOME_CAME_HOME, THE_LONG_DARK]" },
+    { "text": "A light is a promise that someone is still watching.", "condition": "ending == NEW_KEEPER" }
+  ],
+
+  "endings": {
+    "GREEN_FIRE": "Watchfire lit green by 00:00",
+    "SOME_CAME_HOME": "Lit after 00:00, or lit with ordinary (yellow) fire",
+    "THE_LONG_DARK": "Watchfire never lit",
+    "NEW_KEEPER": "GREEN_FIRE + both Echoes found + chose to stay"
+  }
+}
